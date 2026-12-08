@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hospital_room_user,hospital.room.user,model_hospital_room,base.group_user,1,1,1,1
+access_hospital_booking_user,hospital.booking.user,model_hospital_booking,base.group_user,1,1,1,1
+access_hospital_checkin_user,hospital.checkin.user,model_hospital_checkin,base.group_user,1,1,1,1

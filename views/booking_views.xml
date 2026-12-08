@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Booking List View -->
+    <record id="view_hospital_booking_list" model="ir.ui.view">
+        <field name="name">hospital.booking.list</field>
+        <field name="model">hospital.booking</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="patient_name"/>
+                <field name="patient_age"/>
+                <field name="patient_phone"/>
+                <field name="room_id"/>
+                <field name="booking_date"/>
+                <field name="checkin_datetime"/>
+                <field name="checkout_datetime"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Booking Form View -->
+    <record id="view_hospital_booking_form" model="ir.ui.view">
+        <field name="name">hospital.booking.form</field>
+        <field name="model">hospital.booking</field>
+        <field name="arch" type="xml">
+
+            <form string="Patient Booking">
+
+                <header>
+
+                    <button name="action_checkin"
+                            string="Check In"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_checkout"
+                            string="Check Out"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'confirmed'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,confirmed,discharged"/>
+
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="patient_name"
+                                   placeholder="Enter Patient Name"/>
+                        </h1>
+                    </div>
+
+                    <notebook>
+
+                        <!-- Patient Details -->
+                        <page string="Patient Details">
+
+                            <group>
+                                <field name="patient_name"
+                                       readonly="state != 'draft'"/>
+
+                                <field name="patient_age"
+                                       readonly="state != 'draft'"/>
+
+                                <field name="patient_phone"
+                                       readonly="state != 'draft'"/>
+
+                                <field name="room_id"
+                                       domain="[('is_available', '=', True)]"
+                                       readonly="state != 'draft'"/>
+
+                                <field name="booking_date"
+                                       readonly="state != 'draft'"/>
+                            </group>
+
+                        </page>
+
+                        <!-- Check In Details -->
+                        <page string="Check In">
+
+                            <group>
+                                <field name="patient_name"
+                                       readonly="1"/>
+
+                                <field name="checkin_datetime"
+                                       readonly="1"/>
+                            </group>
+
+                        </page>
+
+                        <!-- Check Out Details -->
+                        <page string="Check Out">
+
+                            <group>
+                                <field name="patient_name"
+                                       readonly="1"/>
+
+                                <field name="checkout_datetime"
+                                       readonly="1"/>
+
+                                <field name="discharge_date"
+                                       readonly="1"/>
+                            </group>
+
+                        </page>
+
+                        <!-- ONE2MANY HISTORY TAB -->
+                        <page string="Check-in History">
+
+                            <field name="checkin_line_ids"
+                                   readonly="1">
+
+                                <list>
+                                    <field name="name"/>
+                                    <field name="checkin_datetime"/>
+                                    <field name="checkout_datetime"/>
+                                </list>
+
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+
+        </field>
+    </record>
+
+    <!-- Booking Action -->
+    <record id="action_hospital_booking"
+            model="ir.actions.act_window">
+
+        <field name="name">Patient Bookings</field>
+        <field name="res_model">hospital.booking</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+
+</odoo>
